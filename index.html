@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limites, Continuité, Dérivabilité, Convexité — CPGE</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Azeret+Mono:wght@300;400;500&family=Figtree:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="badge"><a href="https://prepas.org/ups.php?document=69" target="_blank" rel="noopener noreferrer">MPSI · MP2I</a> — Premier semestre · Section 6</div>
+    <h1>Limites &amp; <em>Continuité</em><br>Dérivabilité, <span class="cvx">Convexité</span></h1>
+    <p class="sub"><a href="https://prepas.org/ups.php?document=69" target="_blank" rel="noopener noreferrer">Programme officiel CPGE</a> · Pages 13–17</p>
+    <nav>
+      <button class="on" data-section="limites"><span class="tn">01</span>Limites</button>
+      <button data-section="continuite"><span class="tn">02</span>Continuité</button>
+      <button data-section="derivabilite"><span class="tn">03</span>Dérivabilité</button>
+      <button data-section="convexite"><span class="tn">04</span>Convexité</button>
+      <button data-section="qcm"><span class="tn">05</span>S'entraîner</button>
+      <button data-section="contact"><span class="tn">06</span>Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ════════════════════════════════════════════ 01 LIMITES -->
+<div id="limites" class="sec on">
+  <div class="sh"><div class="sn">01</div><div>
+    <h2>Limite d'une fonction en un point</h2>
+    <p>Définition ε-δ, unicité, opérations, caractérisation séquentielle, théorème des gendarmes, limite monotone.</p>
+  </div></div>
+
+  <div class="bloc">
+    <div class="bt">Définitions</div>
+    <div class="fbox"><span class="fl">Limite finie en a ∈ R̄ — définition avec inégalités larges</span>
+      <div class="fr"><span class="fn">Limite finie</span><span class="fv">∀ε>0, ∃δ>0, ∀x∈I, |x−a|≤δ ⟹ |f(x)−ℓ|≤ε</span></div>
+      <div class="fr"><span class="fn">Limite +∞</span><span class="fv">∀A>0, ∃δ>0, ∀x∈I, |x−a|≤δ ⟹ f(x)≥A</span></div>
+      <div class="fr"><span class="fn">En +∞</span><span class="fv">∀ε>0, ∃M, ∀x∈I, x≥M ⟹ |f(x)−ℓ|≤ε</span></div>
+      <div class="fr"><span class="fn">Limite à droite</span><span class="fv">lim<sub>x→a⁺</sub> f(x) : x&gt;a dans la définition</span></div>
+    </div>
+    <div class="g2">
+      <div class="card ct"><div class="lbl lt">Unicité de la limite</div>
+        <p style="font-size:13px">Si f admet une limite en a, celle-ci est <strong>unique</strong>. Si f est définie en a et possède une limite en a, alors cette limite vaut f(a).</p></div>
+      <div class="card ct"><div class="lbl lt">Bornée au voisinage</div>
+        <p style="font-size:13px">Si f possède une limite finie en a, alors f est <strong>bornée au voisinage</strong> de a.</p></div>
+    </div>
+    <div class="fbox"><span class="fl">Opérations sur les limites</span>
+      <div class="fr"><span class="fn">Combinaison linéaire</span><span class="fv">αf+βg → αℓ+βm si f→ℓ et g→m</span></div>
+      <div class="fr"><span class="fn">Produit</span><span class="fv">f·g → ℓ·m</span></div>
+      <div class="fr"><span class="fn">Quotient</span><span class="fv">f/g → ℓ/m si m≠0</span></div>
+      <div class="fr"><span class="fn">Composée</span><span class="fv">g∘f : si f(x)→ℓ et g(y)→L alors g(f(x))→L</span></div>
+      <div class="fr"><span class="fn">Gendarmes</span><span class="fv">f≤h≤g et f,g→ℓ ⟹ h→ℓ</span></div>
+      <div class="fr"><span class="fn">Passage à la limite inég.</span><span class="fv">f≤g et f→ℓ, g→m ⟹ ℓ≤m</span></div>
+    </div>
+    <div class="card cs"><div class="lbl ls">Caractérisation séquentielle</div>
+      <p style="font-size:13px">lim<sub>x→a</sub> f(x) = ℓ &nbsp;⟺&nbsp; pour toute suite (xₙ) → a avec xₙ ≠ a, on a f(xₙ) → ℓ.<br>
+      <strong>Usage clé :</strong> montrer qu'une limite n'existe pas en exhibant deux suites xₙ → a avec des images ayant des limites différentes.</p></div>
+  </div>
+
+  <div class="bloc">
+    <div class="bt">Outil interactif — définition ε-δ</div>
+    <div class="ibox">
+      <div class="ih"><div class="dot5 d1"></div><div class="dot5 d2"></div><div class="dot5 d3"></div>Visualiser ∀ε>0, ∃δ>0, |x−a|≤δ ⟹ |f(x)−ℓ|≤ε</div>
+      <div class="ib">
+        <div class="pr" id="epsdelta-pills">
+          <button class="pp on" onclick="selEpsDelta(this,0)">f(x)=x² en a=1</button>
+          <button class="pp" onclick="selEpsDelta(this,1)">f(x)=sin x/x en 0</button>
+          <button class="pp" onclick="selEpsDelta(this,2)">f(x)=eˣ en a=0</button>
+          <button class="pp" onclick="selEpsDelta(this,3)">f(x)=√x en a=1</button>
+          <button class="pp" onclick="selEpsDelta(this,4)">f(x)=|x|/x (saute en 0)</button>
+        </div>
+        <div class="g2">
+          <div>
+            <div class="sr"><label>ε =</label><input type="range" id="eps-e" min="2" max="50" value="20" oninput="updED()"><span class="sv" id="eps-ev">0.20</span></div>
+            <div class="rg">
+              <div class="rv"><div class="rvl">a</div><div class="rvn" id="ed-a">—</div></div>
+              <div class="rv"><div class="rvl">ℓ = lim f</div><div class="rvn" id="ed-l">—</div></div>
+              <div class="rv"><div class="rvl">ε</div><div class="rvn" id="ed-eps">—</div></div>
+              <div class="rv"><div class="rvl">δ(ε)</div><div class="rvn" id="ed-delta">—</div></div>
+            </div>
+            <div id="ed-note" style="margin-top:.8rem;font-family:var(--fm);font-size:12px;color:var(--mut);padding:.8rem;background:var(--bg3);border-radius:var(--r);border:1px solid var(--bord)"></div>
+          </div>
+          <canvas id="ed-canvas" width="340" height="280" style="width:100%;max-width:340px;background:var(--bg3)"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloc">
+    <div class="bt">Théorème de la limite monotone &amp; Caractérisation séquentielle</div>
+    <div class="g2">
+      <div class="card cg"><div class="lbl lg">Théorème de la limite monotone</div>
+        <p style="font-size:13px">Toute fonction <strong>monotone</strong> sur I admet une limite (finie ou infinie) en toute extrémité de I et en tout point de I.<br>En particulier, une fonction croissante sur ]a,b] admet une limite en a⁺.</p></div>
+      <div class="card ck"><div class="lbl lk">Limites et signe</div>
+        <p style="font-size:13px">Si lim<sub>x→a</sub>f(x) = ℓ &gt; 0, alors f(x) &gt; 0 au voisinage de a.<br>Si f ≥ 0 au voisinage de a et f→ℓ, alors ℓ ≥ 0.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ 02 CONTINUITÉ -->
+<div id="continuite" class="sec">
+  <div class="sh"><div class="sn">02</div><div>
+    <h2>Continuité</h2>
+    <p>Continuité en un point, sur un intervalle, théorèmes fondamentaux : valeurs intermédiaires, bornes atteintes, image d'un segment.</p>
+  </div></div>
+
+  <div class="bloc">
+    <div class="bt">Définitions</div>
+    <div class="card ct"><div class="lbl lt">Continuité en a</div>
+      <p style="font-size:13px">f est continue en a si lim<sub>x→a</sub> f(x) = f(a).<br>
+      Équivalent : ∀ε&gt;0, ∃δ&gt;0, |x−a|≤δ ⟹ |f(x)−f(a)|≤ε.<br>
+      <strong>Caractérisation séquentielle :</strong> xₙ → a ⟹ f(xₙ) → f(a).</p></div>
+    <div class="g2">
+      <div class="card ct"><div class="lbl lt">Continuité à gauche/droite</div>
+        <p style="font-size:13px">f continue à droite en a : lim<sub>x→a⁺</sub> f(x) = f(a).<br>f continue ⟺ continue à gauche et à droite.</p></div>
+      <div class="card cs"><div class="lbl ls">Opérations</div>
+        <p style="font-size:13px">Combinaison linéaire, produit, quotient (si dénominateur ≠ 0), composée de deux fonctions continues → continue.</p></div>
+    </div>
+    <div class="warn"><div class="lbl">Prolongement par continuité</div>
+      <p style="font-size:13px">Si f est définie sur I\{a} et lim<sub>x→a</sub> f(x) = ℓ existe et est finie, on prolonge f en posant f(a) = ℓ. Exemple classique : sin(x)/x prolongée en 0 avec valeur 1.</p></div>
+  </div>
+
+  <div class="bloc">
+    <div class="bt">Théorèmes fondamentaux</div>
+    <div class="card ct">
+      <div class="lbl lt">Théorème des valeurs intermédiaires (TVI)</div>
+      <p style="font-size:14px;font-family:var(--fd);font-style:italic;margin-bottom:.5rem">Si f est continue sur [a,b] et f(a) et f(b) sont de signes opposés, alors ∃c∈]a,b[, f(c)=0.</p>
+      <p style="font-size:13px">Plus généralement : f([a,b]) est un intervalle. Si k est compris entre f(a) et f(b), il existe c tel que f(c) = k.</p>
+    </div>
+    <div class="g2">
+      <div class="card cs"><div class="lbl ls">Théorème des bornes atteintes</div>
+        <p style="font-size:13px">Toute fonction <strong>continue sur un segment</strong> [a,b] est bornée et atteint ses bornes (son maximum et son minimum).</p></div>
+      <div class="card ck"><div class="lbl lk">Image d'un segment</div>
+        <p style="font-size:13px">f continue sur [a,b] ⟹ f([a,b]) est un segment [m,M] où m = min f et M = max f.</p></div>
+    </div>
+    <div class="fbox"><span class="fl">Résultats avancés — continuité sur un intervalle</span>
+      <div class="fr"><span class="fn">Bijection continue</span><span class="fv">f continue injective sur I ⟹ f strictement monotone</span></div>
+      <div class="fr"><span class="fn">Réciproque</span><span class="fv">f continue strictement monotone sur I ⟹ f⁻¹ continue et même monotonie</span></div>
+      <div class="fr"><span class="fn">Dichotomie</span><span class="fv">Principe de démonstration du TVI par dichotomie</span></div>
+    </div>
+  </div>
+
+  <div class="bloc">
+    <div class="bt">Outil interactif — TVI et recherche de zéros</div>
+    <div class="ibox">
+      <div class="ih"><div class="dot5 d1"></div><div class="dot5 d2"></div><div class="dot5 d3"></div>Théorème des valeurs intermédiaires — dichotomie visuelle</div>
+      <div class="ib">
+        <div class="pr" id="tvi-pills">
+          <button class="pp on" onclick="selTVI(this,0)">x³−x−1 sur [1,2]</button>
+          <button class="pp" onclick="selTVI(this,1)">cos x − x sur [0,2]</button>
+          <button class="pp" onclick="selTVI(this,2)">eˣ−3x sur [0,2]</button>
+          <button class="pp" onclick="selTVI(this,3)">x²−2 sur [1,2]</button>
+        </div>
+        <div class="g2" style="align-items:start">
+          <div>
+            <div style="display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap">
+              <button class="bp" onclick="tviStep()">Dicho. suivante →</button>
+              <button class="bs" onclick="tviReset()">↺ Reset</button>
+            </div>
+            <div id="tvi-steps" style="font-family:var(--fm);font-size:12px;line-height:2.1;max-height:220px;overflow-y:auto;padding:.8rem;background:var(--bg3);border-radius:var(--r);border:1px solid var(--bord)"></div>
+            <div id="tvi-result" style="margin-top:.6rem;font-family:var(--fm);font-size:12.5px;color:var(--tc2);padding:.6rem;background:rgba(212,98,58,.08);border-radius:var(--r)"></div>
+          </div>
+          <canvas id="tvi-canvas" width="320" height="260" style="width:100%;max-width:320px;background:var(--bg3)"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloc">
+    <div class="bt">Outil — exemples de discontinuités</div>
+    <div class="ibox">
+      <div class="ih"><div class="dot5 d1"></div><div class="dot5 d2"></div><div class="dot5 d3"></div>Types de discontinuités — identifier et classer</div>
+      <div class="ib">
+        <div class="pr" id="disc-pills">
+          <button class="pp on" onclick="selDisc(this,0)">Saut (⌊x⌋)</button>
+          <button class="pp" onclick="selDisc(this,1)">Infini (1/x)</button>
+          <button class="pp" onclick="selDisc(this,2)">Oscillation (sin(1/x))</button>
+          <button class="pp" onclick="selDisc(this,3)">Prolongeable (sin x/x)</button>
+          <button class="pp" onclick="selDisc(this,4)">Point isolé</button>
+        </div>
+        <canvas id="disc-canvas" height="200" style="width:100%;background:var(--bg3)"></canvas>
+        <div id="disc-info" style="margin-top:.8rem;font-family:var(--fm);font-size:12.5px;padding:.8rem;background:var(--bg3);border-radius:var(--r);border:1px solid var(--bord);line-height:2"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ 03 DÉRIVABILITÉ -->
+<div id="derivabilite" class="sec">
+  <div class="sh"><div class="sn">03</div><div>
+    <h2>Dérivabilité</h2>
+    <p>Nombre dérivé, interprétation géométrique, théorèmes de Rolle et des accroissements finis, fonctions de classe Cᵏ.</p>
+  </div></div>
+
+  <div class="bloc">
+    <div class="bt">Nombre dérivé &amp; interprétation</div>
+    <div class="card ct"><div class="lbl lt">Dérivabilité en a</div>
+      <p style="font-size:13px">f est dérivable en a si lim<sub>h→0</sub> [f(a+h)−f(a)]/h existe et est finie.<br>
+      <strong>Équivalent DL ordre 1 :</strong> f dérivable en a ⟺ f(a+h) = f(a) + f'(a)·h + h·ε(h) avec ε(h)→0.<br>
+      La dérivabilité entraîne la continuité. La réciproque est fausse.</p></div>
+    <div class="g2">
+      <div class="card ct"><div class="lbl lt">Tangente</div>
+        <p style="font-size:13px;font-family:var(--fm);color:var(--tc3)">y = f(a) + f'(a)(x − a)<br><br><span style="color:var(--mut)">Pente = f'(a) = taux d'accroissement limite</span></p></div>
+      <div class="card cs"><div class="lbl ls">Dérivabilité à gauche/droite</div>
+        <p style="font-size:13px">f dérivable à droite en a : lim<sub>h→0⁺</sub> [f(a+h)−f(a)]/h. f dérivable ⟺ dérivable à gauche et à droite avec même limite.</p></div>
+    </div>
+    <div class="fbox"><span class="fl">Opérations — fonctions dérivables</span>
+      <div class="fr"><span class="fn">Linéarité</span><span class="fv">(αf+βg)' = αf'+βg'</span></div>
+      <div class="fr"><span class="fn">Produit Leibniz</span><span class="fv">(fg)' = f'g+fg'</span></div>
+      <div class="fr"><span class="fn">Quotient</span><span class="fv">(f/g)' = (f'g−fg')/g²</span></div>
+      <div class="fr"><span class="fn">Composée</span><span class="fv">(f∘g)' = g'·(f'∘g)</span></div>
+      <div class="fr"><span class="fn">Réciproque</span><span class="fv">(f⁻¹)'(y) = 1/f'(f⁻¹(y))</span></div>
+    </div>
+  </div>
+
+  <div class="bloc">
+    <div class="bt">Théorèmes fondamentaux</div>
+    <div class="card ct">
+      <div class="lbl lt">Théorème de Rolle</div>
+      <p style="font-size:13px;font-family:var(--fd);font-style:italic;margin-bottom:.5rem">f continue sur [a,b], dérivable sur ]a,b[, f(a)=f(b) ⟹ ∃c∈]a,b[, f'(c)=0.</p>
+      <p style="font-size:13px">La tangente est horizontale en c. Démonstration : f atteint son max ou min (TBA), si intérieur alors f'(c) = 0.</p>
+    </div>
+    <div class="card cg">
+      <div class="lbl lg">Théorème des accroissements finis (TAF)</div>
+      <p style="font-size:13px;font-family:var(--fd);font-style:italic;margin-bottom:.5rem">f continue sur [a,b], dérivable sur ]a,b[ ⟹ ∃c∈]a,b[, f(b)−f(a) = f'(c)·(b−a).</p>
+      <p style="font-size:13px">La tangente en c est parallèle à la corde [A,B]. Application : si |f'| ≤ K sur ]a,b[ alors f est K-lipschitzienne.</p>
+    </div>
+    <div class="fbox"><span class="fl">Corollaires du TAF</span>
+      <div class="fr"><span class="fn">Inégalité TAF</span><span class="fv">|f(b)−f(a)| ≤ K·|b−a| si |f'|≤K (f est K-lipschitzienne)</span></div>
+      <div class="fr"><span class="fn">Fonctions constantes</span><span class="fv">f' = 0 sur I ⟺ f constante sur I</span></div>
+      <div class="fr"><span class="fn">Monotonie</span><span class="fv">f' ≥ 0 sur I ⟺ f croissante; f' > 0 ⟺ f strictement croissante</span></div>
+      <div class="fr"><span class="fn">Limite de la dérivée</span><span class="fv">Si f cont. sur I, dériv. sur I\{a}, lim f'(x)=ℓ ⟹ f dériv. en a et f'(a)=ℓ</span></div>
+    </div>
+    <div class="warn"><div class="lbl">Extremum local — condition nécessaire</div>
+      <p style="font-size:13px">Si f admet un extremum local en x₀ intérieur à I et est dérivable en x₀, alors <strong>f'(x₀) = 0</strong> (point critique). La réciproque est fausse : f(x)=x³ en 0.</p></div>
+  </div>
+
+  <div class="bloc">
+    <div class="bt">Outil — Rolle, TAF et tangente parallèle à la corde</div>
+    <div class="ibox">
+      <div class="ih"><div class="dot5 d1"></div><div class="dot5 d2"></div><div class="dot5 d3"></div>Visualiser le point c garanti par Rolle ou le TAF</div>
+      <div class="ib">
+        <div class="pr" id="taf-pills">
+          <button class="pp on" onclick="selTAF(this,0)">Rolle : sin x sur [0,π]</button>
+          <button class="pp" onclick="selTAF(this,1)">TAF : x³ sur [0,2]</button>
+          <button class="pp" onclick="selTAF(this,2)">TAF : eˣ sur [0,1]</button>
+          <button class="pp" onclick="selTAF(this,3)">TAF : ln x sur [1,3]</button>
+          <button class="pp" onclick="selTAF(this,4)">Rolle : x²−x sur [0,1]</button>
+        </div>
+        <canvas id="taf-canvas" height="280" style="width:100%;background:var(--bg3)"></canvas>
+        <div id="taf-info" style="margin-top:.8rem;font-family:var(--fm);font-size:12.5px;padding:.8rem;background:var(--bg3);border-radius:var(--r);border:1px solid var(--bord);line-height:2"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloc">
+    <div class="bt">Outil — taux d'accroissement et DL ordre 1</div>
+    <div class="ibox">
+      <div class="ih"><div class="dot5 d1"></div><div class="dot5 d2"></div><div class="dot5 d3"></div>f(a+h) = f(a) + f'(a)·h + o(h) — visualiser l'approximation linéaire</div>
+      <div class="ib">
+        <div class="pr" id="dl1-pills">
+          <button class="pp on" onclick="selDL1(this,'sin')">sin x</button>
+          <button class="pp" onclick="selDL1(this,'exp')">eˣ</button>
+          <button class="pp" onclick="selDL1(this,'ln')">ln x</button>
+          <button class="pp" onclick="selDL1(this,'x2')">x²</button>
+          <button class="pp" onclick="selDL1(this,'sqrt')">√x</button>
+        </div>
+        <div class="sr"><label>a =</label><input type="range" id="dl1-a" min="-30" max="30" value="0" oninput="updDL1()"><span class="sv" id="dl1-av">0.00</span></div>
+        <div class="sr"><label>zoom h</label><input type="range" id="dl1-z" min="1" max="30" value="15" oninput="updDL1()"><span class="sv" id="dl1-zv">×</span></div>
+        <canvas id="dl1-canvas" height="240" style="width:100%;background:var(--bg3)"></canvas>
+        <div class="rg" style="margin-top:.8rem">
+          <div class="rv"><div class="rvl">f(a)</div><div class="rvn" id="dl1-fa">—</div></div>
+          <div class="rv"><div class="rvl">f'(a)</div><div class="rvn" id="dl1-dfa">—</div></div>
+          <div class="rv"><div class="rvl">Tangente y=</div><div class="rvn" id="dl1-tang">—</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloc">
+    <div class="bt">Classe Cᵏ &amp; Méthode de Newton</div>
+    <div class="g2">
+      <div class="card ck"><div class="lbl lk">Classe Cᵏ</div>
+        <p style="font-size:13px">f est de classe Cᵏ sur I si f est k fois dérivable et f⁽ᵏ⁾ est continue sur I.<br>Opérations : combinaison linéaire, produit, quotient, composée, réciproque conservent la classe Cᵏ.</p></div>
+      <div class="card cg"><div class="lbl lg">Méthode de Newton</div>
+        <p style="font-size:13px">Pour approcher un zéro de f :<br>xₙ₊₁ = xₙ − f(xₙ)/f'(xₙ)<br>Convergence quadratique au voisinage d'un zéro simple.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ 04 CONVEXITÉ -->
+<div id="convexite" class="sec">
+  <div class="sh"><div class="sn">04</div><div>
+    <h2>Convexité</h2>
+    <p>Définition géométrique, inégalité de Jensen, caractérisation par les sécantes, les tangentes et f''. Applications.</p>
+  </div></div>
+
+  <div class="bloc">
+    <div class="bt">Définition et propriétés géométriques</div>
+    <div class="card ct">
+      <div class="lbl lt">Définition — convexité</div>
+      <p style="font-size:13px;font-family:var(--fd);font-style:italic;margin-bottom:.5rem">f est convexe sur I si ∀(x,y)∈I², ∀λ∈[0,1] : f((1−λ)x+λy) ≤ (1−λ)f(x)+λf(y)</p>
+      <p style="font-size:13px">Géométriquement : le graphe de f est <strong>en dessous de toute sécante</strong> reliant deux points du graphe.</p>
+    </div>
+    <div class="g2">
+      <div class="card ct"><div class="lbl lt">Position par rapport aux sécantes</div>
+        <p style="font-size:13px">f convexe ⟺ pour tous a&lt;b dans I et tout x∈[a,b] :<br>f(x) ≤ f(a) + [f(b)−f(a)]/(b−a) · (x−a)</p></div>
+      <div class="card cs"><div class="lbl ls">Croissance des pentes</div>
+        <p style="font-size:13px">f convexe ⟺ la fonction x ↦ [f(x)−f(a)]/(x−a) est croissante sur I\{a} pour tout a∈I.</p></div>
+    </div>
+    <div class="card cg">
+      <div class="lbl lg">Inégalité de Jensen</div>
+      <p style="font-size:13px;font-family:var(--fd);font-style:italic;margin-bottom:.5rem">f convexe sur I, λ₁,...,λₙ ≥ 0 avec ∑λᵢ=1, x₁,...,xₙ∈I :</p>
+      <p style="font-family:var(--fm);font-size:13px;color:var(--gold)">f(∑ λᵢxᵢ) ≤ ∑ λᵢf(xᵢ)</p>
+      <p style="font-size:12.5px;margin-top:.4rem">Généralise l'inégalité de convexité. Tout développement sur les barycentres est hors programme.</p>
+    </div>
+  </div>
+
+  <div class="bloc">
+    <div class="bt">Caractérisations via la dérivée</div>
+    <div class="fbox"><span class="fl">Critères de convexité</span>
+      <div class="fr"><span class="fn">Via f' (dérivable)</span><span class="fv">f convexe ⟺ f' croissante sur I</span></div>
+      <div class="fr"><span class="fn">Position tangentes</span><span class="fv">f convexe dérivable ⟺ graphe au-dessus de toute tangente</span></div>
+      <div class="fr"><span class="fn">Via f'' (deux fois dériv.)</span><span class="fv">f convexe ⟺ f'' ≥ 0 sur I</span></div>
+      <div class="fr"><span class="fn">Strictement convexe</span><span class="fv">f'' > 0 sur I ⟹ f strictement convexe</span></div>
+      <div class="fr"><span class="fn">Point d'inflexion</span><span class="fv">a est un point d'inflexion si f'' change de signe en a</span></div>
+    </div>
+    <div class="warn"><div class="lbl">⚠ Programme officiel</div>
+      <p style="font-size:13px">La convexité est une notion <strong>indépendante</strong> de la dérivabilité. Un <em>point d'inflexion</em> est un point où la courbe traverse sa tangente (f'' change de signe). f''(a) = 0 est nécessaire mais pas suffisant.</p></div>
+  </div>
+
+  <div class="bloc">
+    <div class="bt">Outil interactif — visualisation de la convexité</div>
+    <div class="ibox">
+      <div class="ih"><div class="dot5 d1"></div><div class="dot5 d2"></div><div class="dot5 d3"></div>Graphe, tangentes, sécantes et inégalité de convexité</div>
+      <div class="ib">
+        <div class="pr" id="cvx-pills">
+          <button class="pp on" onclick="selCvx(this,'exp')">eˣ (convexe)</button>
+          <button class="pp" onclick="selCvx(this,'ln')">ln x (concave)</button>
+          <button class="pp" onclick="selCvx(this,'x2')">x² (convexe)</button>
+          <button class="pp" onclick="selCvx(this,'x3')">x³ (inflexion)</button>
+          <button class="pp" onclick="selCvx(this,'sin')">sin x (mixte)</button>
+          <button class="pp" onclick="selCvx(this,'xabs')">|x| (anguleux)</button>
+        </div>
+        <div class="g2" style="align-items:start">
+          <div>
+            <div class="sr"><label>a =</label><input type="range" id="cvx-a" min="-30" max="30" value="-10" oninput="updCvx()"><span class="sv" id="cvx-av">−1.0</span></div>
+            <div class="sr"><label>b =</label><input type="range" id="cvx-b" min="-20" max="40" value="10" oninput="updCvx()"><span class="sv" id="cvx-bv">1.0</span></div>
+            <div class="sr"><label>t =</label><input type="range" id="cvx-t" min="1" max="99" value="50" oninput="updCvx()"><span class="sv" id="cvx-tv">0.50</span></div>
+            <div id="cvx-result" style="font-family:var(--fm);font-size:12px;padding:.8rem;background:var(--bg3);border-radius:var(--r);border:1px solid var(--bord);line-height:2;margin-top:.6rem"></div>
+          </div>
+          <canvas id="cvx-canvas" width="320" height="300" style="width:100%;max-width:320px;background:var(--bg3)"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloc">
+    <div class="bt">Outil — f, f' et f'' simultanément</div>
+    <div class="ibox">
+      <div class="ih"><div class="dot5 d1"></div><div class="dot5 d2"></div><div class="dot5 d3"></div>Visualiser le lien entre convexité et signe de f''</div>
+      <div class="ib">
+        <div class="pr" id="d2-pills">
+          <button class="pp on" onclick="selD2(this,'x3m')">x³−3x</button>
+          <button class="pp" onclick="selD2(this,'sin')">sin x</button>
+          <button class="pp" onclick="selD2(this,'exp')">eˣ</button>
+          <button class="pp" onclick="selD2(this,'x4')">x⁴−2x²</button>
+          <button class="pp" onclick="selD2(this,'gauss')">e^(−x²)</button>
+        </div>
+        <canvas id="d2-canvas" height="260" style="width:100%;background:var(--bg3)"></canvas>
+        <div style="display:flex;gap:1rem;margin-top:.6rem;font-family:var(--fm);font-size:11px;flex-wrap:wrap">
+          <span style="color:var(--tc2)">── f(x)</span>
+          <span style="color:var(--sage)">── f'(x)</span>
+          <span style="color:var(--sky)">── f''(x)</span>
+          <span style="color:rgba(200,160,64,.7)">▓ convexe (f''≥0) &nbsp; ░ concave (f''≤0)</span>
+        </div>
+        <div id="d2-info" style="margin-top:.6rem;font-family:var(--fm);font-size:12px;padding:.8rem;background:var(--bg3);border-radius:var(--r);border:1px solid var(--bord);line-height:1.9"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ 05 QCM -->
+<div id="qcm" class="sec">
+  <div class="sh"><div class="sn">05</div><div>
+    <h2>S'entraîner — QCM</h2>
+    <p>Banque de 28 questions sur les limites, la continuité, la dérivabilité et la convexité. 9 questions par tirage.</p>
+  </div></div>
+  <div class="qtb">
+    <div style="display:flex;gap:.5rem;flex:1;flex-wrap:wrap">
+      <button class="bt2" onclick="newQ()">↻ Nouveau QCM</button>
+      <button class="bt2" id="ch-btn" onclick="togCh()">⏱ Chrono</button>
+      <button class="bt2" id="ch-pau" onclick="pCh()" style="display:none">⏸ Pause</button>
+    </div>
+    <div class="ch" id="chro">00:00</div>
+  </div>
+  <div id="qcont"></div>
+</div>
+
+<!-- ════════════════════════════════════════════ 06 CONTACT -->
+<div id="contact" class="sec">
+  <div class="sh"><div class="sn">06</div><div>
+    <h2>Contact &amp; Rendez-vous</h2>
+    <p>Scanne le QR code pour prendre rendez-vous ou accéder aux ressources complémentaires.</p>
+  </div></div>
+  <div class="ccg">
+    <a class="cc" href="https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" target="_blank">
+      <div style="font-size:1.8rem">👨‍👩‍👧</div>
+      <div class="qrb"><img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&color=d4623a&bgcolor=141210&data=https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" alt="QR Parents"></div>
+      <div class="ccl">Parents — 15 min</div>
+      <div class="cct">Présentation de l'outil</div>
+    </a>
+    <a class="cc" href="https://forms.gle/JEVVRr9GfTMru5mM8" target="_blank">
+      <div style="font-size:1.8rem">📋</div>
+      <div class="qrb"><img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&color=d4623a&bgcolor=141210&data=https://forms.gle/JEVVRr9GfTMru5mM8" alt="QR Form"></div>
+      <div class="ccl">Formulaire</div>
+      <div class="cct">Google Forms</div>
+    </a>
+  </div>
+</div>
+</main>
+<footer style="margin-top:2.5rem;padding:1rem 1.2rem;border:1px solid var(--bord);border-radius:var(--r);font-size:12px;color:var(--mut);display:flex;gap:.75rem">
+    <span style="flex-shrink:0">📋</span>
+    <span><a href="https://prepas.org/ups.php?document=69" target="_blank" rel="noopener noreferrer">Programme officiel CPGE MPSI / MP2I</a> · Annexe 1 · Ministère de l'Enseignement supérieur · 2021 · Section « Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité » pages 13–17.</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
